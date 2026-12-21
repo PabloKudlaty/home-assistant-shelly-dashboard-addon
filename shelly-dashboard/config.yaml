@@ -1,5 +1,5 @@
 name: Shelly Dashboard
-version: "1.10.0"
+version: "2.0.0"
 slug: shelly_dashboard
 description: Lokalny dashboard do monitorowania Shelly i firmware
 url: "https://github.com/PabloKudlaty/home-assistant-shelly-dashboard-addon"
@@ -9,7 +9,7 @@ arch:
   - armv7
 startup: services
 boot: auto
-init: false
+init: true
 host_network: true
 
 ports:
@@ -34,6 +34,9 @@ options:
   user: ""
   password: ""
   use_mdns: true
+  direct_access: true
+  read_only: false
+  log_level: info
 
 schema:
   devices: str?
@@ -44,3 +47,6 @@ schema:
   user: str?
   password: password?
   use_mdns: bool
+  direct_access: bool
+  read_only: bool
+  log_level: list(debug|info|warning|error)

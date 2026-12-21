@@ -1,0 +1,36 @@
+configuration:
+  devices:
+    name: Urządzenia
+    description: Adresy IPv4 urządzeń Shelly oddzielone przecinkami.
+  network:
+    name: Podsieć
+    description: Opcjonalna prywatna podsieć, np. 192.168.1.0/24.
+  refresh:
+    name: Odświeżanie
+    description: Odstęp między odczytami stanu w sekundach.
+  timeout:
+    name: Limit czasu HTTP
+    description: Limit czasu oczekiwania na odpowiedź Shelly w sekundach.
+  mdns_timeout:
+    name: Czas wykrywania mDNS
+    description: Czas nasłuchiwania mDNS w sekundach.
+  user:
+    name: Użytkownik
+    description: Nazwa użytkownika HTTP Basic dla Gen1.
+  password:
+    name: Hasło
+    description: Hasło urządzeń Shelly.
+  use_mdns:
+    name: Wykrywanie mDNS
+    description: Wyszukuj urządzenia za pomocą mDNS.
+  direct_access:
+    name: Dostęp bezpośredni
+    description: Zezwól na dostęp na porcie 5000 bez logowania do Home Assistant. Wyłącz, aby korzystać tylko z Ingress.
+  read_only:
+    name: Tylko odczyt
+    description: Zablokuj sterowanie przekaźnikami oraz zmiany listy urządzeń i preferencji.
+  log_level:
+    name: Poziom logowania
+    description: Wybierz debug, info, warning lub error.
+network:
+  5000/tcp: Dashboard i REST API (dostęp bezpośredni)

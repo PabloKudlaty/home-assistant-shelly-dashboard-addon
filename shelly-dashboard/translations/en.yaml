@@ -23,3 +23,14 @@ configuration:
   use_mdns:
     name: Use mDNS
     description: Enable mDNS discovery.
+  direct_access:
+    name: Direct access
+    description: Allow access on port 5000 without Home Assistant authentication. Disable for Ingress only.
+  read_only:
+    name: Read-only mode
+    description: Disable relay commands and changes to the device list and preferences.
+  log_level:
+    name: Log level
+    description: Select debug, info, warning or error.
+network:
+  5000/tcp: Dashboard and REST API (direct access)

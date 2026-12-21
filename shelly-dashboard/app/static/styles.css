@@ -1,0 +1,124 @@
+:root {
+  color-scheme: dark;
+  --bg:#0a111d; --panel:#111d2d; --field:#162538; --line:#263950;
+  --text:#eef5ff; --muted:#a2b5cd; --accent:#45e3c1; --bad:#ff8994;
+  --warn:#ffc477; --blue:#8abbff; --on-accent:#072b30;
+  font: 15px/1.45 "Segoe UI",system-ui,sans-serif;
+}
+:root[data-theme=light] {
+  color-scheme: light;
+  --bg:#f2f6fa; --panel:#fff; --field:#f3f7fb; --line:#d9e2ee;
+  --text:#102437; --muted:#52667a; --accent:#007963; --bad:#bc2c43;
+  --warn:#985600; --blue:#1258bb; --on-accent:white;
+}
+* {box-sizing:border-box}
+body {margin:0; background:var(--bg); color:var(--text)}
+[hidden] {display:none!important}
+header,nav,.brand,.settings,.heading,.tools,#toolbar,#views,.row,.head,.controls,label {
+  display:flex; align-items:center; gap:9px; flex-wrap:wrap;
+}
+header {
+  position:sticky; top:0; z-index:2; padding:14px max(4vw,calc(50vw - 700px));
+  background:var(--panel); border-bottom:1px solid var(--line); gap:20px;
+}
+.brand {margin-right:auto; font-size:1.2rem; font-weight:750; letter-spacing:-.5px}
+main {width:min(92%,1400px); margin:30px auto 60px}
+h1,h2,h3,p {margin:0; overflow-wrap:anywhere}
+h1 {font-size:1.8rem; letter-spacing:-.8px}
+h2 {font-size:1.2rem}
+h3 {font-size:1.1rem}
+.heading,.head,.row {justify-content:space-between}
+.heading {margin-bottom:22px}
+.muted,small {color:var(--muted); font-size:.85rem; overflow-wrap:anywhere}
+button,input,select,a {
+  font:inherit; font-size:.9rem; border:1px solid var(--line); border-radius:9px;
+  color:var(--text); background:var(--field); padding:9px 13px; max-width:100%; min-width:0;
+}
+button,a,select {cursor:pointer; font-weight:600; text-decoration:none}
+button:hover:not(:disabled),a:hover,select:hover {border-color:var(--accent)}
+button:disabled {opacity:.5; cursor:wait}
+button:focus-visible,input:focus-visible,a:focus-visible,select:focus-visible {outline:2px solid var(--blue)}
+.primary {background:var(--accent); color:var(--on-accent); border-color:transparent}
+button[aria-pressed=true] {color:var(--accent); border-color:var(--accent)}
+.stats {display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:12px}
+.stat,.card,.event,.empty,.chart {
+  background:var(--panel); border:1px solid var(--line); border-radius:15px; padding:18px;
+}
+.stat {text-align:left; display:grid; gap:8px; font-weight:500}
+.stat strong {font-size:clamp(1.2rem,2vw,1.9rem); line-height:1.1; overflow-wrap:anywhere; font-variant-numeric:tabular-nums}
+.online,.good,.favorite {color:var(--accent)}
+.offline,.bad,.danger {color:var(--bad)}
+.warn,.degraded {color:var(--warn)}
+.blue {color:var(--blue)}
+#tabs {gap:18px; margin:25px 0 17px; border-bottom:1px solid var(--line)}
+#tabs button {background:none; border:0; border-bottom:2px solid transparent; border-radius:0; padding:10px 0}
+#tabs button[aria-pressed=true] {border-color:var(--accent)}
+#toolbar {margin-bottom:18px}
+label {font-size:.9rem}
+input[type=checkbox] {accent-color:var(--accent); width:16px; height:16px}
+#search {flex:1 1 250px}
+#views {gap:3px; margin-left:auto}
+#views button {font-size:1.15rem; padding:5px 11px}
+.cards {display:grid; grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr)); gap:15px; margin-bottom:20px}
+.room {margin:18px 0 10px}
+.card {display:flex; flex-direction:column; gap:14px; min-width:0}
+.card:hover {border-color:var(--muted)}
+.head {align-items:start; flex-wrap:nowrap}
+.head>div {min-width:0}
+.badge {font-size:.78rem; font-weight:650; white-space:nowrap; background:var(--field); border-radius:20px; padding:5px 9px}
+.readings {display:grid; grid-template-columns:repeat(3,1fr); gap:5px; background:var(--field); border-radius:10px; padding:12px}
+.readings div {display:grid; gap:3px; min-width:0; overflow-wrap:anywhere}
+.row {font-size:.9rem; overflow-wrap:anywhere; padding:4px 0; gap:6px}
+.row>* {min-width:0; max-width:100%}
+.row button,.controls>* {font-size:.83rem; padding:6px 10px}
+.controls {margin-top:auto; border-top:1px solid var(--line); padding-top:12px}
+.controls a {margin-left:auto}
+button[role=switch] {min-width:64px}
+button[role=switch][aria-checked=true] {background:var(--accent); color:var(--on-accent)}
+.small .cards {grid-template-columns:repeat(auto-fill,minmax(min(245px,100%),1fr))}
+.small .card {padding:12px; gap:9px}
+.small .readings {font-size:.85rem; padding:8px}
+.list .cards {display:flex; flex-direction:column; gap:7px}
+.list .card {flex-direction:row; flex-wrap:wrap; align-items:center; padding:12px}
+.list .head {flex:1 1 260px; align-items:center}
+.list .readings {flex:1 1 260px; padding:8px}
+.list .controls {border:none; padding:0; margin:0}
+.list .channels {flex:1 1 165px}
+.empty {text-align:center; padding:3rem 1rem; color:var(--muted)}
+.event {display:flex; gap:12px; align-items:center; flex-wrap:wrap; padding:12px; margin:6px 0; overflow-wrap:anywhere}
+.event time {margin-left:auto; color:var(--muted); font-size:.85rem}
+.problems {font-size:.85rem; color:var(--warn); overflow-wrap:anywhere}
+#ignored {margin-top:28px}
+summary {cursor:pointer}
+dialog {background:var(--panel); border:1px solid var(--line); color:var(--text); border-radius:18px; width:min(94vw,600px); padding:22px}
+dialog::backdrop {background:#030712af}
+dialog .close {float:right; padding:3px 10px; font-size:1.25rem}
+#content {overflow-wrap:anywhere}
+#content h2 {padding:5px 42px 12px 0}
+#content h3 {margin:18px 0 8px}
+#content .tools,#content label {margin:12px 0}
+#content input {flex:1}
+.chart {padding:10px; margin-top:8px}
+canvas {display:block; width:100%; height:88px}
+#warning,#toast {border:1px solid currentColor; color:var(--bad); background:var(--panel); padding:12px; border-radius:10px; margin-bottom:15px}
+#toast {position:fixed; bottom:18px; left:50%; transform:translateX(-50%); z-index:5; box-shadow:0 6px 24px #0004; color:var(--text); width:max-content; max-width:92vw}
+#toast.danger {color:var(--bad)}
+@media(max-width:950px) {
+  .stats {grid-template-columns:repeat(3,minmax(0,1fr))}
+  header {gap:10px}
+}
+@media(max-width:680px) {
+  header {position:static; padding:12px 4%}
+  header nav {order:3; width:100%}
+  header nav button {flex:1; padding:8px 5px}
+  main {margin-top:18px}
+  .stat {padding:12px 8px}
+  .stat .muted {font-size:.75rem}
+  .stats {gap:6px}
+  #tabs {gap:12px}
+  #tabs button {font-size:.82rem}
+  #search {flex-basis:100%}
+  #toolbar select {flex:1 1 40%}
+  #toolbar label {flex:1 1 42%}
+  dialog {padding:14px}
+}

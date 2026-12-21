@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.0.0
+
+- Rozdzielenie odczytów stanu, konfiguracji, firmware i Web UI. Ponowne użycie połączeń i rzadsze próby dla urządzeń offline.
+- Sprawdzanie tożsamości przed sterowaniem, potwierdzenie stanu po komendzie, ochrona przed równoległymi operacjami.
+- Lokalna baza SQLite: zapamiętywanie urządzeń, nazw, pokoi, ulubionych i ignorowanych. Historia z 30 dni.
+- Nowe widoki diagnostyki i zdarzeń, wykresy, eksport, energia w Wh, status częściowych odczytów i czas ostatniego kontaktu.
+- Nowe opcje `direct_access`, `read_only`, `log_level`. Dotychczasowe domyślne ustawienia dostępu i sterowania pozostają bez zmian.
+- **Zmiany niekompatybilne:** błędy API zwracają kody 4xx/5xx; zadania asynchroniczne 202. Brak pomiaru mocy oznacza `null`. Zmieniła się punktacja kondycji. Opcja `network` wymaga prywatnej podsieci IPv4 do 4096 adresów.
+- Przed aktualizacją zapisz ręcznie dodane adresy w `devices`. Wersja 1.x przechowywała je wyłącznie w pamięci.
+
 ## 1.10.0
 
 - Pobieranie **nazw kanałów** zdefiniowanych przez użytkownika (Switch/Input/Cover/Light)

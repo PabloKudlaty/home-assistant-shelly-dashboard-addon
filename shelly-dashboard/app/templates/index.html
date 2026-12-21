@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Shelly Dashboard</title>
+  <link rel="icon" href="static/mark.svg">
+  <link rel="stylesheet" href="static/styles.css">
+  <script type="module" src="static/dashboard.js"></script>
+</head>
+<body data-refresh="{{ refresh }}">
+  <header>
+    <div class="brand"><img src="static/mark.svg" width="34" height="34" alt="">Shelly Dashboard</div>
+    <nav>
+      <button data-task="discover" data-t="discover"></button>
+      <button data-task="firmware/check" data-t="firmware"></button>
+      <button data-task="refresh" class="primary" data-t="refresh"></button>
+    </nav>
+    <div class="settings">
+      <select id="lang" aria-label="Language"><option value="auto">Auto</option><option value="pl">PL</option><option value="en">EN</option></select>
+      <button id="theme" aria-label="Theme">◐</button>
+    </div>
+  </header>
+  <main>
+    <div id="warning" role="alert" hidden></div>
+    <div class="heading">
+      <div>
+        <h1 data-t="fleet"></h1>
+        <div id="stamp" class="muted" aria-live="polite"></div>
+      </div>
+      <div class="tools">
+        <a href="api/export.csv" download>↓ CSV</a>
+        <a href="api/export.json" download>↓ JSON</a>
+        <button id="add" class="primary" data-t="add" hidden></button>
+      </div>
+    </div>
+    <section class="stats" id="stats"></section>
+    <nav id="tabs">
+      <button data-tab="all" data-t="all" aria-pressed="true"></button>
+      <button data-tab="favorite" data-t="favorite"></button>
+      <button data-tab="issues" data-t="issues"></button>
+      <button data-tab="events" data-t="events"></button>
+    </nav>
+    <div id="toolbar">
+      <input id="search" type="search" maxlength="120">
+      <select id="filter" aria-label="Status">
+        <option value="all" data-t="allStates"></option>
+        <option value="online" data-t="online"></option>
+        <option value="offline" data-t="offline"></option>
+        <option value="updates" data-t="updates"></option>
+        <option value="degraded" data-t="degraded"></option>
+      </select>
+      <select id="sort" aria-label="Sort">
+        <option value="name" data-t="name"></option>
+        <option value="total_power_w" data-t="power"></option>
+        <option value="wifi_rssi">RSSI ↑</option>
+        <option value="health_score" data-t="health"></option>
+        <option value="uptime" data-t="uptime"></option>
+        <option value="firmware_current" data-t="firmware"></option>
+      </select>
+      <label><input type="checkbox" id="group"><span data-t="group"></span></label>
+      <div id="views">
+        <button data-view="large" data-label="large">▦</button>
+        <button data-view="small" data-label="small">▥</button>
+        <button data-view="list" data-label="list">☰</button>
+      </div>
+    </div>
+    <section id="grid"></section>
+    <details id="ignored" hidden><summary data-t="ignored"></summary><div></div></details>
+  </main>
+  <dialog id="modal">
+    <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+    <div id="content"></div>
+  </dialog>
+  <div role="status" id="toast" hidden></div>
+</body>
+</html>

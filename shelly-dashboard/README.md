@@ -1,20 +1,7 @@
 # Shelly Dashboard
 
-Webowy dashboard do lokalnego monitorowania urządzeń Shelly, sprawdzania firmware i sterowania przekaźnikami.
+Monitoruj urządzenia Shelly w sieci lokalnej. Porównaj firmware, sprawdź moc, energię i historię dostępności, znajdź urządzenia wymagające uwagi i steruj przekaźnikami. Panel jest dostępny po polsku i angielsku, przez Home Assistant Ingress lub bezpośrednio.
 
-## Funkcje
+**Przed uruchomieniem:** port 5000 jest domyślnie dostępny bez logowania do HA. Dla dostępu tylko przez Ingress ustaw `direct_access: false`. Opcja `read_only: true` blokuje sterowanie i edycję urządzeń.
 
-- Odkrywanie Shelly przez mDNS i/lub skan podsieci
-- Obsługa Gen1 oraz Gen2/Gen3/Gen4
-- Status urządzeń, WiFi, moc, energia, uptime
-- Sprawdzanie firmware: Gen1 `/ota/check` + `/ota` + `/status.update`, Gen2+ `Shelly.CheckForUpdate`
-- Prosty dashboard webowy
-- REST API dla Home Assistant
-
-## Konfiguracja
-
-- `devices` — opcjonalna lista IP po przecinku
-- `network` — opcjonalna podsieć, np. `192.168.1.0/24`
-- `refresh` — interwał odświeżania w sekundach
-- `timeout` — timeout HTTP do urządzeń Shelly
-- `user` / `password` — dane auth dla urządzeń Shelly
+Szczegóły i instrukcja migracji z 1.x znajdują się w zakładce **Dokumentacja**.

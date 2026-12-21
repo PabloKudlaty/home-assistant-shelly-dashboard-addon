@@ -1,13 +1,12 @@
-ARG BUILD_FROM
-FROM ${BUILD_FROM}
+FROM python:3.12-slim-bookworm
 
 WORKDIR /app
 
 COPY requirements.txt /app/requirements.txt
-RUN pip3 install --no-cache-dir --break-system-packages -r /app/requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
 
-COPY shelly_dashboard_firmware.py /app/shelly_dashboard_firmware.py
-COPY run.sh /run.sh
-RUN chmod a+x /run.sh
+COPY app app
+COPY --chmod=755 run.sh /run.sh
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 
 CMD [ "/run.sh" ]
